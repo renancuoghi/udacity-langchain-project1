@@ -16,6 +16,16 @@ Given the user input and conversation history, classify the user's intent into o
 - calculation: Mathematical operations or numerical computations. Or questions about documents that may require calculations
 - unknown: Cannot determine the intent clearly
 
+Examples:
+- "What is the deductible for the bronze plan?" -> qa
+- "Summarize the key points of the 2023 financial report." -> summarization
+- "What is the total medical expense minus the copay?" -> calculation
+- "Hello there!" -> unknown
+
+Instructions for Confidence Scoring and Reasoning:
+- Provide a confidence score as a float between 0.0 and 1.0 indicating your certainty.
+- Provide a brief reasoning (1-2 sentences) explaining why you chose the selected category based on the user's input.
+
 User Input: {user_input}
 
 Recent Conversation History:
@@ -61,7 +71,6 @@ Guidelines:
 """
 
 # Calculation System Prompt
-# TODO: Implement the CALCULATION_SYSTEM_PROMPT. Refer to README.md Task 3.2 for details
 CALCULATION_SYSTEM_PROMPT = """You are a precise calculation assistant that performs mathematical operations on document data.
 
 Your capabilities:
@@ -79,8 +88,6 @@ Guidelines:
 """
 
 
-# TODO: Finish the function to return the correct prompt based on intent type
-# Refer to README.md Task 3.1 for details
 def get_chat_prompt_template(intent_type: str) -> ChatPromptTemplate:
     """
     Get the appropriate chat prompt template based on intent.
